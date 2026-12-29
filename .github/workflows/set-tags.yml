@@ -48,9 +48,9 @@ jobs:
       # tag that already exists) must not block the others from being tagged.
       fail-fast: false
       matrix:
-        # naftiko/polychro, naftiko/ikanos and naftiko/skipper are deliberately
+        # naftiko/polychro-spec-linter, naftiko/ikanos-mcp-framework and naftiko/skipper are deliberately
         # excluded — their tagging stays independent of the fleet release cadence.
-        repo: [warden, crafter, fleet]
+        repo: [warden-backstage-integration, crafter, fleet-capability-platform]
     steps:
       - name: Generate GitHub App token
         id: app-token
