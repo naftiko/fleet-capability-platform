@@ -10,7 +10,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/naftiko/fleet.git
+    repoURL: https://github.com/naftiko/fleet-capability-platform.git
     targetRevision: HEAD
     path: skipper/defaults 
   destination:

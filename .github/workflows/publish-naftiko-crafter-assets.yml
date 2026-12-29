@@ -39,7 +39,7 @@ jobs:
           app-id: ${{ secrets.APP_POLYCHRO_ACTION_READ_ID }}
           private-key: ${{ secrets.APP_POLYCHRO_ACTION_READ_PRIVATE_KEY }}
           owner: naftiko
-          repositories: polychro
+          repositories: polychro-spec-linter
 
       - name: Checkout naftiko/crafter repository
         uses: actions/checkout@v5
@@ -75,9 +75,9 @@ jobs:
           if [ -n "${POLYCHRO_RUN_ID}" ]; then
             POLYCHRO_VERSION="${POLYCHRO_RUN_ID}"
           else
-            # /releases/latest ignores pre-releases; naftiko/polychro only publishes
+            # /releases/latest ignores pre-releases; naftiko/polychro-spec-linter only publishes
             # pre-releases (e.g. v1.0.0-alphaN), so list releases and take the most recent one.
-            POLYCHRO_VERSION=$(gh release list --repo naftiko/polychro --limit 1 --json tagName --jq '.[0].tagName')
+            POLYCHRO_VERSION=$(gh release list --repo naftiko/polychro-spec-linter --limit 1 --json tagName --jq '.[0].tagName')
           fi
 
           if [ -z "${POLYCHRO_VERSION}" ]; then
@@ -152,11 +152,11 @@ jobs:
         #
         # Source selection:
         #  - Default (release events / manual without run id): pull the packages from a
-        #    Polychro RELEASE. naftiko/polychro is public, so the automatic GITHUB_TOKEN is
+        #    Polychro RELEASE. naftiko/polychro-spec-linter is public, so the automatic GITHUB_TOKEN is
         #    only needed to raise the API rate limit.
         #  - Manual with polychro_run_id: pull the packages straight from an Actions RUN's
         #    artifacts (before any release exists). Downloading run artifacts ALWAYS requires
-        #    a token with actions:read on naftiko/polychro, even though the repo is public — the
+        #    a token with actions:read on naftiko/polychro-spec-linter, even though the repo is public — the
         #    workflow's own GITHUB_TOKEN cannot read another repo's artifacts.
         run: npm run fetch-binaries
         working-directory: extensions/naftiko-crafter

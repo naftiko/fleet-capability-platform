@@ -24,13 +24,13 @@ jobs:
           app-id: ${{ secrets.APP_WARDEN_CONTENTS_READ_ID }}
           private-key: ${{ secrets.APP_WARDEN_CONTENTS_READ_PRIVATE_KEY }}
           owner: naftiko
-          repositories: warden
+          repositories: warden-backstage-integration
 
-      - name: Checkout naftiko/warden repository
+      - name: Checkout naftiko/warden-backstage-integration repository
         uses: actions/checkout@v5
         with:
-          repository: naftiko/warden
-          # naftiko/warden is private, use a secret GitHub App token with contents permission and read access to naftiko/warden
+          repository: naftiko/warden-backstage-integration
+          # naftiko/warden-backstage-integration is private, use a secret GitHub App token with contents permission and read access to naftiko/warden-backstage-integration
           token: ${{ steps.app-token.outputs.token }}
           path: warden
 
@@ -89,7 +89,7 @@ jobs:
           app-id: ${{ secrets.APP_SYNC_IKANOS_VERSION_ID }}
           private-key: ${{ secrets.APP_SYNC_IKANOS_VERSION_PRIVATE_KEY }}
           owner: naftiko
-          repositories: fleet
+          repositories: fleet-capability-platform
 
       - name: Generate GitHub App token for warden
         id: app-token-warden
@@ -98,7 +98,7 @@ jobs:
           app-id: ${{ secrets.APP_WARDEN_CONTENTS_READ_ID }}
           private-key: ${{ secrets.APP_WARDEN_CONTENTS_READ_PRIVATE_KEY }}
           owner: naftiko
-          repositories: warden
+          repositories: warden-backstage-integration
 
       - name: Checkout fleet repository
         uses: actions/checkout@v5
@@ -106,11 +106,11 @@ jobs:
           token: ${{ steps.app-token-fleet.outputs.token }}
           path: fleet
 
-      - name: Checkout naftiko/warden repository
+      - name: Checkout naftiko/warden-backstage-integration repository
         uses: actions/checkout@v5
         with:
-          repository: naftiko/warden
-          # naftiko/warden is private, use a secret GitHub App token with contents permission and read access to naftiko/warden
+          repository: naftiko/warden-backstage-integration
+          # naftiko/warden-backstage-integration is private, use a secret GitHub App token with contents permission and read access to naftiko/warden-backstage-integration
           token: ${{ steps.app-token-warden.outputs.token }}
           path: warden
 
@@ -131,5 +131,5 @@ jobs:
           commit-message: "chore: update warden templates from warden repository"
           title: "chore: update warden templates from warden repository"
           body: |
-            Automated sync from [warden repository](${{ github.server_url }}/naftiko/warden).
+            Automated sync from [warden repository](${{ github.server_url }}/naftiko/warden-backstage-integration).
           delete-branch: true
