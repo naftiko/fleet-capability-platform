@@ -162,6 +162,7 @@ jobs:
         working-directory: extensions/naftiko-crafter
         env:
           GITHUB_TOKEN: ${{ github.event.inputs.polychro_run_id != '' && steps.app-token-polychro.outputs.token || github.token }}
+          POLYCHRO_REPO: naftiko/polychro-spec-linter
           POLYCHRO_RUN_ID: ${{ github.event.inputs.polychro_run_id }}
           # Reuse the exact version the gate above validated (rather than re-resolving `latest`
           # independently), so a new Polychro release published between the two API calls can't
